@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>MelodyLockNext — Next-Level Piano Hook Desk</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body { font-family: system-ui, -apple-system, sans-serif; background: #0a0a0a; color: #eee; margin: 0; padding: 16px; }
+.container { max-width: 900px; margin: auto; }
+h1 { color: #ff9900; margin-bottom: 4px; }
+.subtitle { color: #aaa; margin-top: 0; }
+label { display: block; margin: 12px 0 4px; font-weight: 500; }
+input, select, button { padding: 10px 12px; font-size: 16px; border-radius: 6px; border: 1px solid #333; background: #1a1a1a; color: #eee; }
+button { background: #ff9900; color: #000; border: none; cursor: pointer; font-weight: 600; margin: 4px 6px 4px 0; }
+button:hover { background: #ffaa22; }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+#progress, #status { margin: 10px 0; min-height: 1.4em; }
+#status { color: #0f0; }
+.playhead-wrap { height: 24px; background: #222; border-radius: 4px; margin: 12px 0; position: relative; overflow: hidden; }
+#playhead { position: absolute; top: 0; left: 0; height: 100%; width: 2px; background: #ff9900; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; }
+.note { font-size: 0.9em; color: #888; margin-top: 20px; }
+</style>
+</head>
+<body>
+<div class="container">
+<h1>MelodyLockNext</h1>
+<p class="subtitle">Next-level live piano chord bed + locked melody hook. Your BPM, key, and 4-chord progression first. Break the 8-bar trap with DAW-ready export.</p>
+<div id="progress">Tap anywhere to load samples and start audio</div>
+<div id="status">Stopped</div>
+<div class="playhead-wrap"><div id="playhead"></div></div>
+<div class="controls">
+<label>BPM <input type="number" id="bpm" min="60" max="180" value="92" style="width:80px"></label>
+<label>Key <select id="key">
+<option value="0">C</option><option value="1">C#</option><option value="2">D</option><option value="3">D#</option>
+<option value="4">E</option><option value="5">F</option><option value="6">F#</option><option value="7">G</option>
+<option value="8">G#</option><option value="9">A</option><option value="10">A#</option><option value="11">B</option>
+</select></label>
+<label>Chords <input type="text" id="chords" value="Am F C G" placeholder="Am F C G" style="width:180px"></label>
+<label>Bars <select id="bars"><option value="4">4</option><option value="8" selected>8</option></select></label>
+<label>Recipe <select id="recipe">
+<option value="arpeggio">Arpeggio</option>
+<option value="step">Stepwise</option>
+<option value="hook">Hook</option>
+<option value="motif">Motif</option>
+</select></label>
+</div>
+<div>
+<button id="play">Play</button>
+<button id="stop">Stop</button>
+<button id="exportWav">Export WAV (loop)</button>
+<button id="exportWavTail">Export WAV (with tail)</button>
+<button id="exportMid">Export MIDI</button>
+</div>
+<p class="note">On iOS the silent switch mutes Web Audio. Changes to BPM, key, chords, recipe, or bars apply within one bar while playing. Export is exactly the bar length at 48 kHz 24-bit, first downbeat at sample 0, seamless loop by folding the ring-out tail. Peak ≤ −1 dBFS. Matching multi-track MIDI. Free.</p>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
